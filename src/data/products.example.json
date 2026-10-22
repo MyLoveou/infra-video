@@ -1,0 +1,25 @@
+{
+  "template": "product-showcase",
+  "options": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "theme": "dark",
+    "durationPerItem": 5
+  },
+  "items": [
+    {
+      "id": "product-1",
+      "title": "示例商品",
+      "description": "这是一段商品卖点描述，用于演示价格、店铺与标签布局。",
+      "tags": ["数码", "热卖"],
+      "data": {
+        "price": 199,
+        "original_price": 299,
+        "currency": "¥",
+        "seller": "示例店铺",
+        "stock": 12
+      }
+    }
+  ]
+}
