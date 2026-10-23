@@ -1,5 +1,5 @@
 import { registerRoot } from 'remotion'
 
-import { RemotionRoot } from './Root'
+import { VideoRoot } from '@infra/video'
 
-registerRoot(RemotionRoot)
+registerRoot(VideoRoot)

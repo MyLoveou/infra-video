@@ -1,6 +1,6 @@
 {
-  "name": "infra-video",
-  "version": "0.1.3",
+  "name": "@infra/video-app",
+  "version": "0.1.4",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.22.0",
@@ -12,7 +12,11 @@
     "render": "node scripts/render.mjs",
     "compositions": "remotion compositions",
     "bundle": "remotion bundle",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "pnpm build:video && tsc --noEmit",
+    "build:video": "pnpm --filter @infra/video build",
+    "skills": "npx skills add remotion-dev/skills",
+    "skills:styles": "npx skills add iart-ai/motion-skills",
+    "skills:restore": "npx skills experimental_install"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.537",
@@ -20,7 +24,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "4.0.537",
-    "zod": "4.5.4"
+    "zod": "4.5.4",
+    "@infra/video": "workspace:*"
   },
   "devDependencies": {
     "@remotion/cli": "4.0.537",
