@@ -75,6 +75,38 @@ function safeName(value) {
   return String(value).replace(/[^a-zA-Z0-9._-]/g, '_') || 'item'
 }
 
+function positiveInteger(value, name) {
+  const number = Number(value)
+  if (!Number.isInteger(number) || number < 1) fail(`${name} 必须是正整数`)
+  return number
+}
+
+function positiveNumber(value, name) {
+  const number = Number(value)
+  if (!Number.isFinite(number) || number <= 0) fail(`${name} 必须是正数`)
+  return number
+}
+
+function validateOptions(options) {
+  for (const key of ['width', 'height', 'fps']) {
+    if (options[key] !== undefined) {
+      options[key] = positiveInteger(options[key], key)
+    }
+  }
+  if (options.durationPerItem !== undefined) {
+    options.durationPerItem = positiveNumber(options.durationPerItem, 'durationPerItem')
+  }
+  if (options.transitionFrames !== undefined) {
+    const frames = Number(options.transitionFrames)
+    if (!Number.isInteger(frames) || frames < 0) fail('transitionFrames 必须是非负整数')
+    options.transitionFrames = frames
+  }
+  if (options.theme !== undefined && (typeof options.theme !== 'string' || !options.theme.trim())) {
+    fail('theme 必须是非空字符串')
+  }
+  return options
+}
+
 async function renderOne(serveUrl, compositionId, props, output, concurrency) {
   const composition = await selectComposition({
     serveUrl,
@@ -137,7 +169,9 @@ async function main() {
   const compositionArg = readArg('composition')
   const propsArg = readArg('props')
   const outArg = readArg('out') ?? 'out'
-  const concurrency = readArg('concurrency') ? Number(readArg('concurrency')) : undefined
+  const concurrency = readArg('concurrency')
+    ? positiveInteger(readArg('concurrency'), 'concurrency')
+    : undefined
   const codeMode = Boolean(entryArg || compositionArg || propsArg)
 
   if (codeMode) {
@@ -174,7 +208,7 @@ async function main() {
       ? Number(readArg('duration-per-item'))
       : undefined,
   }
-  const options = withOverrides(job.options ?? {}, overrides)
+  const options = validateOptions(withOverrides(job.options ?? {}, overrides))
   const outRoot = resolve(process.cwd(), outArg)
   const outDir = join(outRoot, template)
 
