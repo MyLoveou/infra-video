@@ -1,6 +1,6 @@
 {
   "name": "@infra/video",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Reusable Remotion templates, components, and schemas for infra video projects",
   "license": "UNLICENSED",
   "type": "module",
